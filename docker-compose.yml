@@ -1,0 +1,45 @@
+# Create
+# web
+# docker-compose.yml with three services
+# service is the same pattern (build ./client
+# Service Requirements
+# postgres: 15 image, db
+# at the top level)
+# api build: port
+# bew build: ./client
+# env_file: .env
+# (5 marks)
+# db api web . For this task the checks cover db and api the
+# publish 3000:80 and keeps the app complete.
+# and a named volume mounted at /var/lib/postgresql/data (declare the volume
+# 5000:5000
+# port 3000:80
+# env file: .env
+# depends_on:
+# Do not write passwords or localhost
+# depends_on: db
+# api
+
+Services:
+
+  db:
+    image: postgres:15
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    build: ./api
+    ports:
+      - "5000:5000"
+    env_file: .env
+    depends_on:
+      - db
+
+  web:
+    build: ./client
+    ports:
+      - "3000:80"
+    env_file: .env
+    depends_on:
+      - api
